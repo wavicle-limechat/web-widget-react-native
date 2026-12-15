@@ -14,6 +14,7 @@ const WidgetModal = ({
   locale,
   colorScheme,
   hideFilePicker,
+  nativeLinkHandling,
   onWebViewUnmount,
   webViewRef,
   webViewKey,
@@ -24,6 +25,7 @@ const WidgetModal = ({
   onLoadFailed,
   onProcessGone,
   onWidgetMessage,
+  onOpenLink,
   onUnreadCountUpdate,
   onCwConversationUpdate,
   onError,
@@ -50,6 +52,7 @@ const WidgetModal = ({
             locale={locale}
             colorScheme={colorScheme}
             hideFilePicker={hideFilePicker}
+            nativeLinkHandling={nativeLinkHandling}
             onWebViewUnmount={onWebViewUnmount}
             webViewRef={webViewRef}
             user={user}
@@ -60,6 +63,7 @@ const WidgetModal = ({
             onProcessGone={onProcessGone}
             onWidgetClose={onClose}
             onWidgetMessage={onWidgetMessage}
+            onOpenLink={onOpenLink}
             onUnreadCountUpdate={onUnreadCountUpdate}
             onCwConversationUpdate={onCwConversationUpdate}
             onError={onError}
@@ -78,6 +82,7 @@ WidgetModal.propTypes = {
   locale: PropTypes.string,
   colorScheme: PropTypes.oneOf(['light', 'dark', 'auto']),
   hideFilePicker: PropTypes.bool,
+  nativeLinkHandling: PropTypes.bool,
   onWebViewUnmount: PropTypes.func,
   webViewRef: PropTypes.oneOfType([PropTypes.func, PropTypes.object]),
   webViewKey: PropTypes.number,
@@ -88,6 +93,7 @@ WidgetModal.propTypes = {
   onLoadFailed: PropTypes.func,
   onProcessGone: PropTypes.func,
   onWidgetMessage: PropTypes.func,
+  onOpenLink: PropTypes.func,
   onUnreadCountUpdate: PropTypes.func,
   onCwConversationUpdate: PropTypes.func,
   onError: PropTypes.func,

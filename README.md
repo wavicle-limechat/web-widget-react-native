@@ -120,6 +120,7 @@ export default function App() {
 | `baseUrl` | `string` | ❌ | LimeChat base URL (default: `'https://app.limechat.ai'`) |
 | `locale` | `string` | ❌ | Language locale (default: `'en'`) |
 | `hideFilePicker` | `boolean` | ❌ | Hide the attachment button in the chat (default: `false`) |
+| `nativeLinkHandling` | `boolean` | ❌ | Send product link taps to `onOpenLink` (default: `false`) |
 | `customAttributes` | `Record<string, any>` | ❌ | Additional metadata to pass with the chat session |
 | `conversationToken` | `string` | ❌ | Token of the conversation to continue. Wins over the live token. See [Conversation Continuity](#conversation-continuity) |
 | `onConversationTokenChange` | `(token: string) => void` | ❌ | Called with the conversation token the widget reports. Store it to continue the conversation later |
@@ -127,6 +128,7 @@ export default function App() {
 | `onWidgetLoad` | `() => void` | ❌ | Called once per page load, when the widget is ready. It is not called if the page fails or loads but never mounts |
 | `onWidgetClose` | `() => void` | ❌ | Callback fired when the chat widget is closed |
 | `onMessage` | `(message: object) => void` | ❌ | Called with messages from the widget that are not close or token events. The widget sends none today |
+| `onOpenLink` | `(link: WidgetLink) => boolean` | ❌ | Called when a product link is tapped, with `nativeLinkHandling` on. Return `true` if you opened it |
 | `onError` | [`ErrorHandler`](#error-handling) | ❌ | Callback for handling errors and monitoring |
 | `style` | `ViewStyle` | ❌ | Custom styling for the widget container |
 | `iconStyle` | `ViewStyle` | ❌ | Custom styling for the default chat icon |

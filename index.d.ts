@@ -27,6 +27,14 @@ export interface WidgetErrorData {
   context?: Record<string, any>;
 }
 
+export interface WidgetLink {
+  url: string;
+  source?: string;
+  linkType?: string;
+  label?: string;
+  product?: { id?: string; variantId?: string; title?: string; url?: string };
+}
+
 export interface LimeChatWidgetProps {
   websiteToken: string;
   baseUrl?: string;
@@ -35,6 +43,7 @@ export interface LimeChatWidgetProps {
   /** @deprecated Ignored by the widget. Will be removed in the next major release. */
   colorScheme?: 'light' | 'dark' | 'auto';
   hideFilePicker?: boolean;
+  nativeLinkHandling?: boolean;
   customAttributes?: Record<string, any>;
   customButton?: React.ReactElement;
   conversationToken?: string;
@@ -42,6 +51,7 @@ export interface LimeChatWidgetProps {
   onWidgetLoad?: () => void;
   onWidgetClose?: () => void;
   onMessage?: (message: Record<string, any>) => void;
+  onOpenLink?: (link: WidgetLink) => boolean;
   onError?: (error: WidgetError, errorData: WidgetErrorData) => void;
   style?: ViewStyle;
   iconStyle?: ViewStyle;
@@ -74,6 +84,7 @@ export function buildWidgetUrl(params: {
   locale?: string;
   colorScheme?: string;
   hideFilePicker?: boolean;
+  nativeLinkHandling?: boolean;
   customAttributes?: Record<string, any>;
   cwConversation?: string;
   /** @deprecated Ignored. Will be removed in the next major release. */

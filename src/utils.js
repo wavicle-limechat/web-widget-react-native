@@ -38,7 +38,7 @@ export const shouldOpenExternally = ({ url, isTopFrame }, baseUrl) => {
  */
 const buildQueryString = (params) => {
   const queryParts = [];
-  
+
   for (const [key, value] of Object.entries(params)) {
     if (value !== null && value !== undefined) {
       const encodedKey = encodeURIComponent(key);
@@ -46,20 +46,51 @@ const buildQueryString = (params) => {
       queryParts.push(`${encodedKey}=${encodedValue}`);
     }
   }
-  
+
   return queryParts.join('&');
+};
+
+const textOf = (value) => {
+  if (typeof value === 'string') return value || undefined;
+  if (typeof value === 'number') return String(value);
+  return undefined;
+};
+
+export const toWidgetLink = (message) => {
+  const url = textOf(message?.url);
+  if (!url || !/^https?:\/\//i.test(url)) return null;
+  const product = message.product && typeof message.product === 'object' ? message.product : null;
+  return {
+    url,
+    source: textOf(message.source),
+    linkType: textOf(message.link_type),
+    label: textOf(message.label),
+    product: product
+      ? {
+          id: textOf(product.product_id),
+          variantId: textOf(product.variant_id),
+          title: textOf(product.title),
+          url: textOf(product.product_url),
+        }
+      : undefined,
+  };
 };
 
 /**
  * Build the widget URL with parameters
  */
-export const buildWidgetUrl = ({ baseUrl, websiteToken, locale, colorScheme, hideFilePicker, customAttributes, cwConversation }) => {
+export const buildWidgetUrl = ({ baseUrl, websiteToken, locale, colorScheme, hideFilePicker, nativeLinkHandling, customAttributes, cwConversation }) => {
   const params = {
     website_token: websiteToken,
     platform: 'react-native',
     locale: locale || 'en',
     color_scheme: colorScheme || 'light',
   };
+
+  // opt-in: the widget sends link taps to the app as open-url events
+  if (nativeLinkHandling) {
+    params.link_handling = 'native';
+  }
 
   if (customAttributes && Object.keys(customAttributes).length > 0) {
     params.custom_attributes = JSON.stringify(customAttributes);
@@ -160,7 +191,7 @@ export const fetchWidgetConfig = async (baseUrl, websiteToken) => {
     if (error instanceof WidgetError) {
       throw error;
     }
-    
+
     // Handle network errors
     throw new WidgetError(
       ERROR_CODES.NETWORK_ERROR,
@@ -169,4 +200,4 @@ export const fetchWidgetConfig = async (baseUrl, websiteToken) => {
       { baseUrl, websiteToken }
     );
   }
-}; 
+};

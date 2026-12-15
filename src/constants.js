@@ -11,6 +11,7 @@ export const POST_MESSAGE_EVENTS = {
   CLOSE_WIDGET: 'close-widget',
   SET_CW_CONVERSATION: 'set-cw-conversation',
   SET_UNREAD_COUNT: 'set-unread-count',
+  OPEN_URL: 'open-url',
 };
 
 export const WIDGET_CONFIG = {

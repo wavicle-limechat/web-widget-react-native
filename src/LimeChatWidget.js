@@ -20,6 +20,7 @@ const LimeChatWidget = React.forwardRef(({
   locale = WIDGET_CONFIG.DEFAULT_LOCALE,
   colorScheme = WIDGET_CONFIG.DEFAULT_COLOR_SCHEME,
   hideFilePicker = false,
+  nativeLinkHandling = false,
   customAttributes = EMPTY_OBJECT,
   customButton = null,
   conversationToken,
@@ -27,6 +28,7 @@ const LimeChatWidget = React.forwardRef(({
   onWidgetLoad,
   onWidgetClose,
   onMessage,
+  onOpenLink,
   onError,
   style,
   iconStyle,
@@ -380,6 +382,7 @@ const LimeChatWidget = React.forwardRef(({
           locale={locale}
           colorScheme={colorScheme}
           hideFilePicker={hideFilePicker}
+          nativeLinkHandling={nativeLinkHandling}
           onWebViewUnmount={() => {
             isWidgetReady.current = false;
             hasLoaded.current = false;
@@ -396,6 +399,7 @@ const LimeChatWidget = React.forwardRef(({
           cwConversation={effectiveTokenProp || cwConversation}
           onWidgetLoad={handleWidgetLoad}
           onWidgetMessage={onMessage}
+          onOpenLink={onOpenLink}
           onUnreadCountUpdate={handleUnreadCountUpdate}
           onCwConversationUpdate={handleCwConversationUpdate}
           onError={onError}
@@ -414,6 +418,7 @@ LimeChatWidget.propTypes = {
   locale: PropTypes.string,
   colorScheme: PropTypes.oneOf(["light", "dark", "auto"]),
   hideFilePicker: PropTypes.bool,
+  nativeLinkHandling: PropTypes.bool,
   customAttributes: PropTypes.object,
   customButton: PropTypes.element,
   conversationToken: PropTypes.string,
@@ -421,6 +426,7 @@ LimeChatWidget.propTypes = {
   onWidgetLoad: PropTypes.func,
   onWidgetClose: PropTypes.func,
   onMessage: PropTypes.func,
+  onOpenLink: PropTypes.func,
   onError: PropTypes.func,
   style: PropTypes.object,
   iconStyle: PropTypes.object,
