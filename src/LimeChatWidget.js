@@ -29,6 +29,7 @@ const LimeChatWidget = React.forwardRef(({
   onWidgetClose,
   onMessage,
   onOpenLink,
+  onBack,
   onError,
   style,
   iconStyle,
@@ -400,6 +401,7 @@ const LimeChatWidget = React.forwardRef(({
           onWidgetLoad={handleWidgetLoad}
           onWidgetMessage={onMessage}
           onOpenLink={onOpenLink}
+          onBack={onBack}
           onUnreadCountUpdate={handleUnreadCountUpdate}
           onCwConversationUpdate={handleCwConversationUpdate}
           onError={onError}
@@ -427,6 +429,7 @@ LimeChatWidget.propTypes = {
   onWidgetClose: PropTypes.func,
   onMessage: PropTypes.func,
   onOpenLink: PropTypes.func,
+  onBack: PropTypes.func,
   onError: PropTypes.func,
   style: PropTypes.object,
   iconStyle: PropTypes.object,

@@ -265,6 +265,17 @@ Called when a product card link is tapped. Needs `nativeLinkHandling`. Return `t
 />
 ```
 
+##### `onBack` (() => void)
+
+Called when the visitor taps the widget's back button. The SDK does nothing else, so you decide: close the widget, ask the visitor, or ignore it. Without `onBack`, the event goes to `onMessage`.
+
+```javascript
+<LimeChatWidget
+  websiteToken="your-website-token"
+  onBack={() => setShowLeaveChatPrompt(true)}
+/>
+```
+
 ##### `onWidgetClose` (() => void)
 
 Called when the chat widget is closed.
@@ -348,6 +359,7 @@ If the web process dies, the SDK reloads the page once. If it dies again before 
 | error | `onError` | `onError` | `widgetDidReceiveError` |
 | message | `onMessage` | `onMessage` | `widgetDidReceiveMessage` |
 | open link | `onOpenLink` | `onOpenLink` | `widgetShouldOpenLink` |
+| back | `onBack` | `onBack` | `widgetDidPressBack` |
 | token | `onConversationTokenChange` | `onConversationTokenChange` | `widgetDidChangeConversationToken` |
 | identifier hash | `identifierHash` | `identifier_hash` | `identifierHash` |
 | phone | `phoneNumber` | `phone_number` | `phoneNumber` |

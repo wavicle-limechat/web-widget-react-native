@@ -30,6 +30,7 @@ const WebViewComponent = ({
   onWidgetClose,
   onWidgetMessage,
   onOpenLink,
+  onBack,
   onUnreadCountUpdate,
   onCwConversationUpdate,
   onError,
@@ -91,6 +92,9 @@ const WebViewComponent = ({
         onCwConversationUpdate?.(cw_conversation, parsedMessage.timestamp);
       } else if (name === POST_MESSAGE_EVENTS.OPEN_URL) {
         openLink(parsedMessage);
+      } else if (name === POST_MESSAGE_EVENTS.WIDGET_BACK && onBack) {
+        // without onBack it still reaches onMessage, as before
+        onBack();
       } else {
         onWidgetMessage?.(parsedMessage);
       }
@@ -175,6 +179,7 @@ WebViewComponent.propTypes = {
   onWidgetClose: PropTypes.func,
   onWidgetMessage: PropTypes.func,
   onOpenLink: PropTypes.func,
+  onBack: PropTypes.func,
   onUnreadCountUpdate: PropTypes.func,
   onCwConversationUpdate: PropTypes.func,
   onError: PropTypes.func,

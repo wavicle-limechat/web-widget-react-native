@@ -129,6 +129,7 @@ export default function App() {
 | `onWidgetClose` | `() => void` | ❌ | Callback fired when the chat widget is closed |
 | `onMessage` | `(message: object) => void` | ❌ | Called with messages from the widget that are not close or token events. The widget sends none today |
 | `onOpenLink` | `(link: WidgetLink) => boolean` | ❌ | Called when a product link is tapped, with `nativeLinkHandling` on. Return `true` if you opened it |
+| `onBack` | `() => void` | ❌ | Called when the visitor taps the widget's back button. The SDK does nothing else, so you decide: close the widget, ask the visitor, or ignore it |
 | `onError` | [`ErrorHandler`](#error-handling) | ❌ | Callback for handling errors and monitoring |
 | `style` | `ViewStyle` | ❌ | Custom styling for the widget container |
 | `iconStyle` | `ViewStyle` | ❌ | Custom styling for the default chat icon |

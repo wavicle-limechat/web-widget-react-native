@@ -26,6 +26,7 @@ const WidgetModal = ({
   onProcessGone,
   onWidgetMessage,
   onOpenLink,
+  onBack,
   onUnreadCountUpdate,
   onCwConversationUpdate,
   onError,
@@ -64,6 +65,7 @@ const WidgetModal = ({
             onWidgetClose={onClose}
             onWidgetMessage={onWidgetMessage}
             onOpenLink={onOpenLink}
+            onBack={onBack}
             onUnreadCountUpdate={onUnreadCountUpdate}
             onCwConversationUpdate={onCwConversationUpdate}
             onError={onError}
@@ -94,6 +96,7 @@ WidgetModal.propTypes = {
   onProcessGone: PropTypes.func,
   onWidgetMessage: PropTypes.func,
   onOpenLink: PropTypes.func,
+  onBack: PropTypes.func,
   onUnreadCountUpdate: PropTypes.func,
   onCwConversationUpdate: PropTypes.func,
   onError: PropTypes.func,

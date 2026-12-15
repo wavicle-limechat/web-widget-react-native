@@ -52,6 +52,8 @@ export interface LimeChatWidgetProps {
   onWidgetClose?: () => void;
   onMessage?: (message: Record<string, any>) => void;
   onOpenLink?: (link: WidgetLink) => boolean;
+  /** The visitor tapped the widget's back button. The SDK does nothing else */
+  onBack?: () => void;
   onError?: (error: WidgetError, errorData: WidgetErrorData) => void;
   style?: ViewStyle;
   iconStyle?: ViewStyle;
@@ -119,6 +121,8 @@ export const POST_MESSAGE_EVENTS: {
   CLOSE_WIDGET: string;
   SET_CW_CONVERSATION: string;
   SET_UNREAD_COUNT: string;
+  OPEN_URL: string;
+  WIDGET_BACK: string;
 };
 
 export const WIDGET_CONFIG: {
