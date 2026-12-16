@@ -4,6 +4,8 @@ All notable changes to the LimeChat React Native SDK will be documented in this 
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-16
+
 ### Added
 - `nativeLinkHandling` prop (default `false`) and `onOpenLink` callback. With it on, product link taps go to `onOpenLink`. Return `true` if you opened the link, otherwise the SDK opens it.
 - `onBack` callback, called when the visitor taps the widget's back button (`widget-back`). Without it, the event still goes to `onMessage`.
