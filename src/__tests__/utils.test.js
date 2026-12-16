@@ -4,6 +4,7 @@ import {
   createWootPostMessage,
   generateScripts,
   shouldOpenExternally,
+  toWidgetLink,
 } from '../utils';
 import { WidgetError } from '../utils/errorUtils';
 import { WOOT_PREFIX, POST_MESSAGE_EVENTS } from '../constants';
@@ -274,3 +275,37 @@ describe('Utils', () => {
     });
   });
 }); 
+
+describe('native link handling', () => {
+  const base = { baseUrl: 'https://app.limechat.ai', websiteToken: 'tok' };
+
+  it('is off by default', () => {
+    expect(buildWidgetUrl(base)).not.toContain('link_handling');
+  });
+
+  it('adds link_handling=native when nativeLinkHandling is on', () => {
+    expect(buildWidgetUrl({ ...base, nativeLinkHandling: true })).toContain('&link_handling=native');
+  });
+
+  it('turns an open-url message into a link', () => {
+    expect(
+      toWidgetLink({
+        url: 'https://store.com/p/shirt?variant=1',
+        source: 'product_card',
+        link_type: 'title',
+        label: 'Shirt',
+        product: { product_id: 42, variant_id: '1', title: 'Shirt', product_url: 'https://store.com/p/shirt' },
+      })
+    ).toEqual({
+      url: 'https://store.com/p/shirt?variant=1',
+      source: 'product_card',
+      linkType: 'title',
+      label: 'Shirt',
+      product: { id: '42', variantId: '1', title: 'Shirt', url: 'https://store.com/p/shirt' },
+    });
+  });
+
+  it('ignores links that are not http(s)', () => {
+    expect(toWidgetLink({ url: 'tel:123' })).toBeNull();
+  });
+});

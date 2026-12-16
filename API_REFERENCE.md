@@ -73,6 +73,10 @@ LimeChat base URL. Default: `'https://app.limechat.ai'`. Trailing slashes are re
 
 Hide the attachment button in the chat. Default: `false`.
 
+##### `nativeLinkHandling` (boolean)
+
+Send product link taps to `onOpenLink` instead of opening them. Default: `false`.
+
 ##### `unreadCount` (number)
 
 Number shown on the badge, capped at `99+`. Set by the host app. `0` hides the badge. The widget does not update it.
@@ -243,6 +247,35 @@ Called with the conversation token the widget reports. Empty tokens are ignored.
 
 Called with parsed messages from the widget that are not close or token events. The widget sends none today.
 
+##### `onOpenLink` ((link: WidgetLink) => boolean)
+
+Called when a product card link is tapped. Needs `nativeLinkHandling`. Return `true` if you opened your own screen. Otherwise the SDK opens the link in the browser.
+
+`link` has `url`, `source`, `linkType`, `label` and `product` (`id`, `variantId`, `title`, `url`).
+
+```javascript
+<LimeChatWidget
+  websiteToken="your-website-token"
+  nativeLinkHandling
+  onOpenLink={(link) => {
+    if (!link.product?.id) return false;
+    navigation.navigate('Product', { id: link.product.id });
+    return true;
+  }}
+/>
+```
+
+##### `onBack` (() => void)
+
+Called when the visitor taps the widget's back button. The SDK does nothing else, so you decide: close the widget, ask the visitor, or ignore it. Without `onBack`, the event goes to `onMessage`.
+
+```javascript
+<LimeChatWidget
+  websiteToken="your-website-token"
+  onBack={() => setShowLeaveChatPrompt(true)}
+/>
+```
+
 ##### `onWidgetClose` (() => void)
 
 Called when the chat widget is closed.
@@ -325,6 +358,8 @@ If the web process dies, the SDK reloads the page once. If it dies again before 
 | close | `onClose` | `onWidgetClose` | `widgetDidRequestClose` |
 | error | `onError` | `onError` | `widgetDidReceiveError` |
 | message | `onMessage` | `onMessage` | `widgetDidReceiveMessage` |
+| open link | `onOpenLink` | `onOpenLink` | `widgetShouldOpenLink` |
+| back | `onBack` | `onBack` | `widgetDidPressBack` |
 | token | `onConversationTokenChange` | `onConversationTokenChange` | `widgetDidChangeConversationToken` |
 | identifier hash | `identifierHash` | `identifier_hash` | `identifierHash` |
 | phone | `phoneNumber` | `phone_number` | `phoneNumber` |
@@ -390,6 +425,7 @@ console.log(url);
 - `websiteToken` (string): Your website token
 - `locale` (string, optional): Language code
 - `hideFilePicker` (boolean, optional): Hide the attachment button
+- `nativeLinkHandling` (boolean, optional): Add `link_handling=native`
 - `customAttributes` (object, optional): Additional metadata
 - `cwConversation` (string, optional): Conversation token for continuity
 

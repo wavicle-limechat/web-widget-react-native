@@ -7,6 +7,7 @@ import {
   buildWidgetUrl,
   generateScripts,
   shouldOpenExternally,
+  toWidgetLink,
 } from '../utils';
 import { WidgetError, safeJsonParse, safeOpenURL, reportError } from '../utils/errorUtils';
 import { userPropType } from '../utils/propTypes';
@@ -17,6 +18,7 @@ const WebViewComponent = ({
   locale,
   colorScheme,
   hideFilePicker,
+  nativeLinkHandling,
   webViewRef,
   user,
   customAttributes,
@@ -27,6 +29,8 @@ const WebViewComponent = ({
   onWebViewUnmount,
   onWidgetClose,
   onWidgetMessage,
+  onOpenLink,
+  onBack,
   onUnreadCountUpdate,
   onCwConversationUpdate,
   onError,
@@ -38,6 +42,7 @@ const WebViewComponent = ({
       locale,
       colorScheme,
       hideFilePicker,
+      nativeLinkHandling,
       customAttributes,
       cwConversation,
     })
@@ -63,6 +68,14 @@ const WebViewComponent = ({
     return true;
   };
 
+  const openLink = (message) => {
+    const link = toWidgetLink(message);
+    if (!link || onOpenLink?.(link) === true) return;
+    safeOpenURL(link.url).catch((error) => {
+      reportError(error, onError, { action: 'openLink', url: link.url });
+    });
+  };
+
   const handleMessage = (event) => {
     try {
       const parsedMessage = safeJsonParse(event.nativeEvent.data);
@@ -77,6 +90,11 @@ const WebViewComponent = ({
         onUnreadCountUpdate?.(count);
       } else if (name === POST_MESSAGE_EVENTS.SET_CW_CONVERSATION) {
         onCwConversationUpdate?.(cw_conversation, parsedMessage.timestamp);
+      } else if (name === POST_MESSAGE_EVENTS.OPEN_URL) {
+        openLink(parsedMessage);
+      } else if (name === POST_MESSAGE_EVENTS.WIDGET_BACK && onBack) {
+        // without onBack it still reaches onMessage, as before
+        onBack();
       } else {
         onWidgetMessage?.(parsedMessage);
       }
@@ -149,6 +167,7 @@ WebViewComponent.propTypes = {
   locale: PropTypes.string,
   colorScheme: PropTypes.oneOf(['light', 'dark', 'auto']),
   hideFilePicker: PropTypes.bool,
+  nativeLinkHandling: PropTypes.bool,
   onWebViewUnmount: PropTypes.func,
   webViewRef: PropTypes.oneOfType([PropTypes.func, PropTypes.object]),
   user: userPropType,
@@ -159,9 +178,11 @@ WebViewComponent.propTypes = {
   onProcessGone: PropTypes.func,
   onWidgetClose: PropTypes.func,
   onWidgetMessage: PropTypes.func,
+  onOpenLink: PropTypes.func,
+  onBack: PropTypes.func,
   onUnreadCountUpdate: PropTypes.func,
   onCwConversationUpdate: PropTypes.func,
   onError: PropTypes.func,
 };
 
-export default WebViewComponent; 
+export default WebViewComponent;
